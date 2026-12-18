@@ -10,7 +10,7 @@ plugins.lsp = {
         config = {
             ensure_installed = {
                 "arduino_language_server",
-                "bufls",
+                "buf_ls",
                 "bashls",
                 "clangd",
                 "dockerls",
@@ -23,8 +23,10 @@ plugins.lsp = {
                 "lua_ls",
                 "taplo",
                 "templ",
-                "tsserver",
-                "zls",
+                "ts_ls",
+            },
+            automatic_enable = {
+                exclude = { "clangd" },
             },
         },
     },
@@ -58,7 +60,6 @@ plugins.lsp = {
                     "shfmt",
                 },
                 automatic_installation = true,
-                automatic_setup = true, -- Recommended, but optional
                 handlers = {}
             }
             local null_ls = require("null-ls")
@@ -73,25 +74,19 @@ plugins.lsp = {
             "williamboman/mason.nvim",
         },
         config = function()
-            require("mason-lspconfig").setup_handlers({
-                function(server_name)
-                    local lspconfig = require("lspconfig")
-                    if server_name == "clangd" then
-                        lspconfig["clangd"].setup({
-                            filetypes = { "c", "cpp", "objc", "objcpp", "cuda" }
-                        })
-                    else
-                        lspconfig[server_name].setup({})
-                    end
-                end,
+            vim.lsp.config('clangd', {
+                filetypes = { "c", "cpp", "objc", "objcpp", "cuda" }
             })
+            vim.lsp.enable('clangd')
+
             if vim.fn.executable("htmx-lsp") then
-                require("lspconfig").htmx.setup({
+                vim.lsp.config('htmx', {
                     filetypes = { "templ", "html", "htmx", "js", "go" }
                 })
+                vim.lsp.enable('htmx')
             end
 
-            vim.keymap.set("n", "<leader>Li", "<cmd>LspInfo<CR>")
+            vim.keymap.set("n", "<leader>Li", "<cmd>checkhealth lsp<CR>")
             vim.keymap.set("n", "<leader>Lr", "<cmd>LspRestart<CR>")
             vim.keymap.set("n", "<leader>Ls", "<cmd>LspStart<CR>")
             vim.keymap.set("n", "<leader>LS", "<cmd>LspStop<CR>")
@@ -109,7 +104,6 @@ plugins.lsp = {
                 },
             })
 
-            require 'lsp_signature'.on_attach()
         end
     },
 }

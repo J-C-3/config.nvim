@@ -2,7 +2,7 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 vim.wo.colorcolumn = "0"
 vim.o.autoread = true
-vim.backspace = { "indent", "eol", "start" }
+vim.opt.backspace = { "indent", "eol", "start" }
 vim.o.breakindent = true
 vim.o.clipboard = "unnamedplus"
 vim.o.cmdheight = 1
@@ -10,7 +10,6 @@ vim.o.cursorline = true
 vim.o.encoding = "utf-8"
 vim.o.expandtab = true
 vim.o.fileformats = "unix,dos,mac"
-vim.cmd [[filetype plugin indent on]]
 vim.o.fillchars = "vert:│,fold:-,eob: "
 vim.o.foldmethod = "marker"
 vim.o.hidden = true

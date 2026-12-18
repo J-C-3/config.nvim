@@ -1,6 +1,7 @@
 plugins.dap = {
     {
-        'rcarriga/nvim-dap-ui'
+        'rcarriga/nvim-dap-ui',
+        dependencies = 'nvim-neotest/nvim-nio',
     },
     {
         'theHamsta/nvim-dap-virtual-text'
@@ -10,8 +11,8 @@ plugins.dap = {
         config = function()
             local dap = require("dap")
 
-            vim.fn.sign_define("DapBreakpoint", { text = "", texthl = "red" })
-            vim.fn.sign_define("DapBreakpointCondition", { text = "ﳁ", texthl = "blue" })
+            vim.fn.sign_define("DapBreakpoint", { text = "", texthl = "red" })
+            vim.fn.sign_define("DapBreakpointCondition", { text = "", texthl = "blue" })
             vim.fn.sign_define("DapBreakpointRejected", { text = "", texthl = "red" })
             vim.fn.sign_define("DapLogPoint", { text = "", texthl = "yellow" })
             vim.fn.sign_define("DapStopped", { text = "", texthl = "green" })
@@ -71,7 +72,7 @@ plugins.dap = {
                         close = { "q", "<Esc>" },
                     },
                 },
-                windows = { indent = 1 },
+                render = { indent = 1 },
             })
 
             require("nvim-dap-virtual-text").setup({})

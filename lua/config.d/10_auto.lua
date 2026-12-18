@@ -55,6 +55,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
             vim.keymap.set({ "n", "v" }, "<leader>sd", vim.lsp.buf.hover, { buffer = args.buf })
             vim.keymap.set({ "n", "v" }, "<leader>gd", vim.lsp.buf.definition)
             vim.keymap.set({ "n", "v" }, "<leader>gtd", vim.lsp.buf.type_definition)
+            vim.keymap.set("n", "<leader>so", "<cmd>lua require('telescope.builtin').lsp_document_symbols()<CR>", { buffer = args.buf })
         end
     end,
 })

@@ -1,6 +1,6 @@
-if vim.loop.os_uname().sysname == "Darwin" then
+if vim.uv.os_uname().sysname == "Darwin" then
     vim.keymap.set("n", "gx", 'yiW:!open <C-R>"<CR><Esc>')
-elseif vim.loop.os_uname().sysname == "Linux" then
+elseif vim.uv.os_uname().sysname == "Linux" then
     vim.keymap.set("n", "gx", 'yiW:!xdg-open <C-R>"<CR><Esc>')
 end
 -- Fuck `q:` && `F1`

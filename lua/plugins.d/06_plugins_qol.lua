@@ -79,7 +79,7 @@ plugins.qol = {
         "numToStr/Comment.nvim",
         config = function()
             require('Comment').setup({
-                pre_hook = require('ts_context_commentstring.integrations.comment_nvim').create_pre_hook(),
+                -- pre_hook = require('ts_context_commentstring.integrations.comment_nvim').create_pre_hook(),
                 ---LHS of toggle mappings in NORMAL mode
                 toggler = {
                     ---Line-comment toggle keymap
@@ -134,10 +134,6 @@ plugins.qol = {
         end
     },
     {
-        "simrat39/symbols-outline.nvim",
-        config = true
-    },
-    {
         "ThePrimeagen/git-worktree.nvim",
         dependencies = {
             "nvim-lua/plenary.nvim",
@@ -164,11 +160,7 @@ plugins.qol = {
     },
     {
         'folke/which-key.nvim',
-        config = {
-            triggers_blacklist = {
-                c = { "h" },
-            }
-        }
+        config = true,
     },
     {
         "lukas-reineke/indent-blankline.nvim",
@@ -176,32 +168,33 @@ plugins.qol = {
         opts = {},
         config = {},
     },
-    {
-        "windwp/nvim-autopairs",
-        config = {
-            disable_filetype = { "TelescopePrompt", "vim" },
-            disable_in_macro = true,
-            ignored_next_char = string.gsub([[ [%w%%%'%[%"%.] ]], "%s+", ""),
-            enable_moveright = true,
-            enable_afterquote = true,         -- add bracket pairs after quote,
-            enable_check_bracket_line = true, --- check bracket in same line,
-            map_bs = true,                    -- map the <BS> key,
-            map_c_w = false,                  -- map <c-w> to delete an pair if possible,
-            check_ts = true,
-            ts_config = {
-                lua = { "string" }, -- it will not add a pair on that treesitter node
-                javascript = { "template_string" },
-                java = false,       -- don't check treesitter on java
-            },
-            function()
-                local cmp_autopairs = require("nvim-autopairs.completion.cmp")
-                require("cmp").event:on("confirm_done", cmp_autopairs.on_confirm_done({ map_char = { tex = "" } }))
-            end,
-        },
-    },
+    -- {
+    --     "windwp/nvim-autopairs",
+    --     config = {
+    --         disable_filetype = { "TelescopePrompt", "vim" },
+    --         disable_in_macro = true,
+    --         ignored_next_char = string.gsub([[ [%w%%%'%[%"%.] ]], "%s+", ""),
+    --         enable_moveright = true,
+    --         enable_afterquote = true,         -- add bracket pairs after quote,
+    --         enable_check_bracket_line = true, --- check bracket in same line,
+    --         map_bs = true,                    -- map the <BS> key,
+    --         map_c_w = false,                  -- map <c-w> to delete an pair if possible,
+    --         check_ts = true,
+    --         ts_config = {
+    --             lua = { "string" }, -- it will not add a pair on that treesitter node
+    --             javascript = { "template_string" },
+    --             java = false,       -- don't check treesitter on java
+    --         },
+    --         function()
+    --             local cmp_autopairs = require("nvim-autopairs.completion.cmp")
+    --             require("cmp").event:on("confirm_done", cmp_autopairs.on_confirm_done({ map_char = { tex = "" } }))
+    --         end,
+    --     },
+    -- },
     {
         "ThePrimeagen/refactoring.nvim",
         dependencies = {
+            "lewis6991/async.nvim",
             "nvim-lua/plenary.nvim",
             "nvim-treesitter/nvim-treesitter"
         },

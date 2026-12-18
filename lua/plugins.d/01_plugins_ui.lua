@@ -1,17 +1,40 @@
 plugins.ui = {
+    {
+        "navarasu/onedark.nvim",
+        priority = 1000, -- make sure to load this before all the other start plugins
+        config = function()
+            require("onedark").setup {
+                style = "darker"
+            }
+            -- vim.cmd.colorscheme("onedark")
+        end
+    },
+    {
+        "sainnhe/everforest",
+        config = function()
+            vim.o.background = "dark"
+            vim.g.everforest_enable_italic = true
+            vim.g.everforest_background = "hard"
+            vim.g.everforest_dim_inactive_windows = 1
+            -- vim.cmd.colorscheme("everforest")
+        end
+    },
     { "lewis6991/gitsigns.nvim" },
     { "powerman/vim-plugin-AnsiEsc" },
     { "kwkarlwang/bufresize.nvim" },
     {
         "noib3/nvim-cokeline", -- TODO: what _is_ cokeline and check setup details
-        dependencies = "kyazdani42/nvim-web-devicons",
+        dependencies = "nvim-tree/nvim-web-devicons",
     },
     {
         "ellisonleao/gruvbox.nvim",
+        config = function()
+            vim.cmd.colorscheme("gruvbox")
+        end
     },
     {
         "nvim-lualine/lualine.nvim", -- TODO: jacob is fancy and usually has cool bars
-        dependencies = "kyazdani42/nvim-web-devicons",
+        dependencies = "nvim-tree/nvim-web-devicons",
         config = {
             options = {
                 icons_enabled = true,
@@ -45,7 +68,7 @@ plugins.ui = {
     {
         "akinsho/bufferline.nvim",
         dependencies = {
-            "kyazdani42/nvim-web-devicons",
+            "nvim-tree/nvim-web-devicons",
             "famiu/bufdelete.nvim",
         },
         config = function()
@@ -61,7 +84,7 @@ plugins.ui = {
                         icon = "▎", -- this should be omitted if indicator style is not 'icon'
                         style = "icon",
                     },
-                    buffer_close_icon = "",
+                    buffer_close_icon = "\u{f00d}",
                     modified_icon = "●",
                     close_icon = "",
                     left_trunc_marker = "",

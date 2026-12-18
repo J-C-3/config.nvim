@@ -51,7 +51,7 @@ Util.Float = function(floatWidthDivisor, floatHeightDivisor)
         style = 'minimal',
         border = 'shadow',
     }
-    api.nvim_win_set_option(curWin, 'winhighlight', 'Normal:FloatWinCustom')
+    vim.api.nvim_set_option_value('winhighlight', 'Normal:FloatWinCustom', { win = curWin })
 
     api.nvim_win_set_config(curWin, opts)
     return curWin
@@ -69,7 +69,7 @@ Util.skipUnwantedBuffers = function(dir)
         require("bufferline").cycle(-1)
     end
 
-    local buftype = vim.api.nvim_buf_get_option(0, "buftype")
+    local buftype = vim.api.nvim_get_option_value("buftype", { buf = 0 })
 
     if buftype == "quickfix" or buftype == "terminal" then
         if buftype == "terminal" then
@@ -207,7 +207,7 @@ Util.compVsWinCount = function()
                 return vim.bo.filetype
             end)
 
-            if ft == "NvimTree" or ft == "toggleterm" or ft == "Outline" then
+            if ft == "NvimTree" or ft == "toggleterm" then
                 compCount = compCount + 1
             end
             winCount = winCount + 1
@@ -227,7 +227,7 @@ Util.ifNameExists = function(n)
 end
 
 Util.vimCmdToBuffer = function(cmd)
-    local output = vim.api.nvim_command_output(cmd)
+    local output = vim.api.nvim_exec2(cmd, { output = true }).output
 
     vim.cmd("vnew")
 

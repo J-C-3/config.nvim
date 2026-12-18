@@ -17,7 +17,7 @@ plugins.cmp = {
             "saadparwaiz1/cmp_luasnip",
             "uga-rosa/cmp-dictionary",
         },
-        opts = function()
+        config = function()
             local cmp, luasnip = require("cmp"), require("luasnip")
             require("luasnip.loaders.from_vscode").lazy_load()
             require("luasnip.loaders.from_snipmate").lazy_load()
